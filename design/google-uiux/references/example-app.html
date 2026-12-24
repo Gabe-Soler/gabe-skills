@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-g-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orrery console — example dashboard (google-uiux)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<!-- A dashboard is the same system at compact density: 14.5px text, 34px controls -->
+<body class="g-page" data-g-density="compact">
+<div class="g-app">
+
+  <nav class="g-side" aria-label="Console">
+    <a class="g-logo g-side__brand" href="#" aria-label="Orrery console">
+      <svg class="g-logo__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"/><circle cx="18.6" cy="7" r="2.4" fill="currentColor"/></svg>
+      Orrery
+    </a>
+    <a class="g-side__link" href="#" aria-current="page"><span class="g-icon">space_dashboard</span>Overview</a>
+    <a class="g-side__link" href="#"><span class="g-icon">rainy</span>Forecast runs</a>
+    <a class="g-side__link" href="#"><span class="g-icon">notifications</span>Alerts</a>
+    <a class="g-side__link" href="#"><span class="g-icon">location_on</span>Sites</a>
+    <p class="g-eyebrow g-side__label">Build</p>
+    <a class="g-side__link" href="#"><span class="g-icon">key</span>API keys</a>
+    <a class="g-side__link" href="#"><span class="g-icon">bar_chart</span>Usage</a>
+    <div class="g-side__end">
+      <a class="g-side__link" href="#"><span class="g-icon">settings</span>Settings</a>
+      <a class="g-side__link" href="#"><span class="g-icon">help</span>Help</a>
+    </div>
+  </nav>
+
+  <div class="g-app__main">
+    <header class="g-topbar">
+      <a class="g-logo" href="#" aria-label="Orrery console">
+        <svg class="g-logo__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"/><circle cx="18.6" cy="7" r="2.4" fill="currentColor"/></svg>
+      </a>
+      <h1 class="g-topbar__title">Overview</h1>
+      <div class="g-topbar__end">
+        <button class="g-btn g-btn--text g-btn--icon" aria-label="Switch theme" data-g-theme-toggle><span class="g-icon">dark_mode</span></button>
+        <button class="g-btn g-btn--outlined"><span class="g-icon">download</span>Export</button>
+        <button class="g-btn g-btn--primary"><span class="g-icon">add</span>New run</button>
+        <span class="g-avatar" aria-label="Signed in as I. Okafor">IO</span>
+      </div>
+    </header>
+
+    <div class="g-app__body">
+
+      <!-- Toolbar: a segment for the view, chips for filters, search at the end -->
+      <div class="g-row g-row--between">
+        <div class="g-row">
+          <div class="g-segment" role="group" aria-label="Period">
+            <button class="g-segment__item" aria-pressed="false">24 hours</button>
+            <button class="g-segment__item" aria-pressed="true">7 days</button>
+            <button class="g-segment__item" aria-pressed="false">30 days</button>
+          </div>
+          <button class="g-chip" aria-pressed="true">All models</button>
+          <button class="g-chip" aria-pressed="false">Canopy</button>
+          <button class="g-chip" aria-pressed="false">Tideline</button>
+          <button class="g-chip" aria-pressed="false">Ember</button>
+        </div>
+        <label class="g-input-group" style="flex:0 1 280px">
+          <span class="g-icon" style="margin-left:-8px">search</span>
+          <span class="g-sr-only">Search runs</span>
+          <input type="search" placeholder="Search runs">
+        </label>
+      </div>
+
+      <!-- KPIs: tonal panels, large 450-weight numerals, quiet deltas -->
+      <div class="g-cols-4" style="row-gap:var(--g-gutter)">
+        <section class="g-panel">
+          <div class="g-kpi">
+            <div class="g-kpi__label">Forecast runs</div>
+            <div class="g-kpi__value">1,284</div>
+            <div class="g-kpi__foot"><span class="g-delta g-delta--up">+8.2%</span>vs last week</div>
+          </div>
+        </section>
+        <section class="g-panel">
+          <div class="g-kpi">
+            <div class="g-kpi__label">Median latency</div>
+            <div class="g-kpi__value">412 ms</div>
+            <div class="g-kpi__foot"><span class="g-delta g-delta--up">−31 ms</span>vs last week</div>
+          </div>
+        </section>
+        <section class="g-panel">
+          <div class="g-kpi">
+            <div class="g-kpi__label">Alerts sent</div>
+            <div class="g-kpi__value">96</div>
+            <div class="g-kpi__foot"><span class="g-delta g-delta--down">+14</span>vs last week</div>
+          </div>
+        </section>
+        <section class="g-panel">
+          <div class="g-kpi">
+            <div class="g-kpi__label">Quota used</div>
+            <div class="g-kpi__value">64%</div>
+            <div class="g-progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Quota used"><span style="width:64%"></span></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="g-grid" style="row-gap:var(--g-gutter)">
+        <!-- Chart panel -->
+        <section class="g-panel g-span-8">
+          <div class="g-panel__head">
+            <div>
+              <h2 class="g-panel__title">Runs per day</h2>
+              <p class="g-panel__sub">By model, last 7 days</p>
+            </div>
+            <div class="g-legend">
+              <span><i style="background:var(--g-data-1)"></i>Canopy</span>
+              <span><i style="background:var(--g-data-2)"></i>Tideline</span>
+              <span><i style="background:var(--g-data-neutral)"></i>Ember</span>
+            </div>
+          </div>
+          <div class="g-chart-scroll"><svg class="g-chart" viewBox="0 0 720 260" role="img" aria-label="Line chart of forecast runs per day for three models over seven days. Canopy rises from 62 to 104, Tideline from 40 to 58, Ember stays near 24.">
+            <g class="g-chart__grid"><line x1="40" x2="720" y1="20" y2="20"/><line x1="40" x2="720" y1="80" y2="80"/><line x1="40" x2="720" y1="140" y2="140"/><line x1="40" x2="720" y1="200" y2="200"/></g>
+            <g class="g-chart__axis" text-anchor="end"><text x="30" y="24">120</text><text x="30" y="84">80</text><text x="30" y="144">40</text><text x="30" y="204">0</text></g>
+            <g class="g-chart__axis" text-anchor="middle"><text x="60" y="232">Thu</text><text x="168" y="232">Fri</text><text x="276" y="232">Sat</text><text x="384" y="232">Sun</text><text x="492" y="232">Mon</text><text x="600" y="232">Tue</text><text x="708" y="232">Wed</text></g>
+            <polyline fill="none" stroke="var(--g-data-neutral)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="60,164 168,167 276,161 384,166 492,163 600,165 708,164"/>
+            <polyline fill="none" stroke="var(--g-data-2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="60,140 168,134 276,137 384,128 492,122 600,116 708,113"/>
+            <polyline fill="none" stroke="var(--g-data-1)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="60,107 168,98 276,101 384,83 492,71 600,56 708,44"/>
+            <circle cx="708" cy="44" r="4" fill="var(--g-data-1)"/><circle cx="708" cy="113" r="4" fill="var(--g-data-2)"/><circle cx="708" cy="164" r="4" fill="var(--g-data-neutral)"/>
+          </svg></div>
+        </section>
+
+        <!-- Side panel: a ruled list, outlined instead of filled -->
+        <section class="g-panel g-panel--outline g-span-4">
+          <div class="g-panel__head">
+            <h2 class="g-panel__title">Active alerts</h2>
+            <a class="g-link" href="#">View all <span class="g-icon">chevron_right</span></a>
+          </div>
+          <div class="g-post-list">
+            <div class="g-post" style="padding-block:var(--g-space-3);gap:var(--g-space-2)">
+              <div class="g-row g-row--between"><strong style="font-weight:500">Surge above 2.1 m</strong><span class="g-status g-status--error">Severe</span></div>
+              <div class="g-meta"><span>Tideline</span><span>Eastwick harbour</span><span>12 min ago</span></div>
+            </div>
+            <div class="g-post" style="padding-block:var(--g-space-3);gap:var(--g-space-2)">
+              <div class="g-row g-row--between"><strong style="font-weight:500">Wind shift after 16:00</strong><span class="g-status g-status--warning">Watch</span></div>
+              <div class="g-meta"><span>Ember</span><span>Calder ridge</span><span>48 min ago</span></div>
+            </div>
+            <div class="g-post" style="padding-block:var(--g-space-3);gap:var(--g-space-2)">
+              <div class="g-row g-row--between"><strong style="font-weight:500">Rain window closing</strong><span class="g-status g-status--info">Notice</span></div>
+              <div class="g-meta"><span>Canopy</span><span>Riverbend plots</span><span>2 h ago</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Table: hairline rows, numbers right-aligned, status as tinted chips -->
+      <section class="g-panel g-panel--outline">
+        <div class="g-panel__head">
+          <div>
+            <h2 class="g-panel__title">Recent runs</h2>
+            <p class="g-panel__sub">Newest first</p>
+          </div>
+          <div class="g-tabs" role="group" aria-label="Run state" style="border-bottom:0">
+            <button class="g-tabs__tab" aria-current="true">All</button>
+            <button class="g-tabs__tab">Running</button>
+            <button class="g-tabs__tab">Failed</button>
+          </div>
+        </div>
+        <div class="g-table-wrap">
+          <table class="g-table g-table--hover">
+            <thead><tr><th>Run</th><th>Model</th><th>Site</th><th>Status</th><th class="g-n">Lead time</th><th class="g-n">Duration</th><th><span class="g-sr-only">Actions</span></th></tr></thead>
+            <tbody>
+              <tr><td>run-48213</td><td>Canopy 3</td><td>Riverbend plots</td><td><span class="g-status g-status--success">Complete</span></td><td class="g-n">14 days</td><td class="g-n">3 m 12 s</td><td class="g-n"><a class="g-link" href="#">Open <span class="g-icon">chevron_right</span></a></td></tr>
+              <tr><td>run-48212</td><td>Tideline</td><td>Eastwick harbour</td><td><span class="g-status g-status--info">Running</span></td><td class="g-n">72 hours</td><td class="g-n">1 m 04 s</td><td class="g-n"><a class="g-link" href="#">Open <span class="g-icon">chevron_right</span></a></td></tr>
+              <tr><td>run-48211</td><td>Ember</td><td>Calder ridge</td><td><span class="g-status g-status--success">Complete</span></td><td class="g-n">48 hours</td><td class="g-n">2 m 41 s</td><td class="g-n"><a class="g-link" href="#">Open <span class="g-icon">chevron_right</span></a></td></tr>
+              <tr><td>run-48210</td><td>Gust</td><td>Northfold grid</td><td><span class="g-status g-status--error">Failed</span></td><td class="g-n">24 hours</td><td class="g-n">0 m 18 s</td><td class="g-n"><a class="g-link" href="#">Open <span class="g-icon">chevron_right</span></a></td></tr>
+              <tr><td>run-48209</td><td>Canopy 3</td><td>Halewood estate</td><td><span class="g-status">Queued</span></td><td class="g-n">14 days</td><td class="g-n">—</td><td class="g-n"><a class="g-link" href="#">Open <span class="g-icon">chevron_right</span></a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Form: labels above pill fields, inverse-colour toggles, one primary action -->
+      <div class="g-grid" style="row-gap:var(--g-gutter)">
+        <section class="g-panel g-span-7">
+          <div class="g-panel__head"><h2 class="g-panel__title">Alert rule</h2></div>
+          <div class="g-cols-2" style="row-gap:var(--g-space-4)">
+            <div class="g-field"><label class="g-label" for="rule-name">Name</label><input class="g-input" id="rule-name" value="Harbour surge"></div>
+            <div class="g-field"><label class="g-label" for="rule-model">Model</label><span class="g-select"><select id="rule-model"><option>Tideline</option><option>Canopy 3</option><option>Ember</option></select></span></div>
+            <div class="g-field"><label class="g-label" for="rule-thr">Threshold (m)</label><input class="g-input" id="rule-thr" inputmode="decimal" value="2.1"><span class="g-hint">Alerts when the forecast peak passes this level.</span></div>
+            <div class="g-field is-error"><label class="g-label" for="rule-mail">Send to</label><input class="g-input" id="rule-mail" type="email" value="harbour-office" aria-invalid="true" aria-describedby="rule-mail-err"><span class="g-hint" id="rule-mail-err">Enter a full email address.</span></div>
+          </div>
+          <div class="g-row" style="gap:var(--g-space-4)">
+            <label class="g-switch"><input type="checkbox" checked>Enabled</label>
+            <label class="g-check"><input type="checkbox" checked>Also post to the team channel</label>
+          </div>
+          <div class="g-actions"><button class="g-btn g-btn--primary">Save rule</button><button class="g-btn g-btn--text">Cancel</button></div>
+        </section>
+        <section class="g-panel g-span-5">
+          <div class="g-panel__head"><h2 class="g-panel__title">Sites</h2><button class="g-btn g-btn--outlined"><span class="g-icon">add</span>Add site</button></div>
+          <div class="g-empty">
+            <div class="g-tile g-tile--sm"><span class="g-icon g-icon--accent">location_on</span></div>
+            <p class="g-empty__title">No sites in this region yet</p>
+            <p>Add a site to start getting forecasts for it.</p>
+          </div>
+          <div class="g-notice g-notice--info"><span class="g-icon">info</span><span>Canopy 2 runs stop on 1 December. New runs use Canopy 3.</span></div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+</div>
+<script defer src="behavior.js"></script>
+</body>
+</html>

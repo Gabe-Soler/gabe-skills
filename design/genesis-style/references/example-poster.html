@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" class="g-fixed" style="--g-u:1.5px">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbis open day — Genesis-style poster example</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500&family=Geist+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+<style>
+  /* 1080×1350 (4:5) poster / social tile. For A-series print, change --g-w/--g-h and --g-u (width / 720). */
+  html,body{background:#e9e9e7}
+  .wrap{display:grid;place-items:center;padding:24px}
+  .g-poster{--g-w:1080px;--g-h:1350px;zoom:var(--fit,.6)}
+  @media print{ @page{size:1080px 1350px;margin:0} .wrap{padding:0} .g-poster{zoom:1} }
+</style>
+</head>
+<body class="g-root">
+<div class="wrap">
+  <section class="g-poster g-canvas">
+    <!-- top: media card carries the image, eyebrow + date code -->
+    <div class="g-card g-card--media g-light">
+      <div class="g-bg g-ph"></div>
+      <div class="g-row g-ticks"><i class="g-tick"></i><i class="g-tick"></i><i class="g-tick"></i><i class="g-tick"></i></div>
+      <div class="g-row g-row--tight g-grid"><p class="g-eyebrow g-t1">Open day</p><p class="g-eyebrow g-t3 g-end">26.11.14</p></div>
+      <div class="g-row g-grow"></div>
+      <div class="g-row g-ticks"><i class="g-tick"></i><i class="g-tick"></i><i class="g-tick"></i><i class="g-tick"></i></div>
+    </div>
+    <!-- bottom: statement + three facts on the thirds + one chip -->
+    <div class="g-card g-card--mist" style="flex:none">
+      <div class="g-row g-ticks"><i class="g-tick"></i><i class="g-tick"></i><i class="g-tick"></i><i class="g-tick"></i></div>
+      <div class="g-row g-row--tight g-grid">
+        <p class="g-eyebrow g-t1">Orbis</p>
+        <h1 class="g-statement g-full" style="margin-top:calc(10 * var(--g-u))">See Atlas<br>map a quarry.</h1>
+      </div>
+      <div class="g-row g-grid" style="padding-top:calc(60 * var(--g-u))">
+        <div class="g-full g-ticks"><i class="g-tick"></i><i class="g-tick"></i><i class="g-tick"></i><i class="g-tick"></i></div>
+        <div class="g-t1"><p class="g-mono">Date</p><p class="g-body g-body--ink" style="margin-top:calc(6 * var(--g-u))">Saturday 14 November<br>10:00–16:00</p></div>
+        <div class="g-t2"><p class="g-mono">Place</p><p class="g-body g-body--ink" style="margin-top:calc(6 * var(--g-u))">Carrière du Mont<br>Lyon, France</p></div>
+        <div class="g-t3"><p class="g-mono">Entry</p><p class="g-body g-body--ink" style="margin-top:calc(6 * var(--g-u))">Free, registration required</p>
+          <div class="g-actions" style="margin-top:calc(14 * var(--g-u))"><span class="g-chip g-chip--blue">orbis.example/open-day</span></div></div>
+      </div>
+      <div class="g-row g-ticks"><i class="g-tick"></i><i class="g-tick"></i><i class="g-tick"></i><i class="g-tick"></i></div>
+    </div>
+  </section>
+</div>
+<script>
+  const fit = () => document.documentElement.style.setProperty('--fit', Math.min(1, (innerWidth - 48) / 1080, (innerHeight - 48) / 1350));
+  fit(); addEventListener('resize', fit);
+</script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en" data-g-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orrery — example marketing page (google-uiux)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body class="g-page">
+
+<!-- Header: transparent over the cover, veiled after scroll -->
+<header class="g-header is-over-media">
+  <div class="g-header__bar">
+    <button class="g-btn g-btn--glass g-btn--icon g-btn--compact g-header__menu" aria-label="Menu" data-g-drawer-toggle="#menu" data-g-icon-swap><span class="g-icon">menu</span></button>
+    <a class="g-logo" href="#" aria-label="Orrery home">
+      <svg class="g-logo__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"/><circle cx="18.6" cy="7" r="2.4" fill="currentColor"/></svg>
+      Orrery
+    </a>
+    <nav class="g-nav" aria-label="Primary">
+      <a class="g-nav__link" href="#models">Models</a>
+      <a class="g-nav__link" href="#updates">Updates</a>
+      <a class="g-nav__link" href="#field">Field notes</a>
+      <a class="g-nav__link" href="#about">About</a>
+    </nav>
+    <div class="g-header__actions">
+      <button class="g-btn g-btn--text g-btn--icon g-btn--compact" aria-label="Switch theme" data-g-theme-toggle><span class="g-icon">light_mode</span></button>
+      <a class="g-btn g-btn--glass g-btn--compact" href="#">Read the docs</a>
+      <a class="g-btn g-btn--glass g-btn--compact" href="#"><span class="g-icon g-icon--fill">bolt</span>Open console</a>
+    </div>
+  </div>
+</header>
+
+<nav class="g-drawer" id="menu" aria-label="Menu">
+  <a class="g-drawer__link" href="#models">Models <span class="g-icon">chevron_right</span></a>
+  <a class="g-drawer__link" href="#updates">Updates <span class="g-icon">chevron_right</span></a>
+  <a class="g-drawer__link" href="#field">Field notes <span class="g-icon">chevron_right</span></a>
+  <a class="g-drawer__link" href="#about">About <span class="g-icon">chevron_right</span></a>
+  <div class="g-actions g-mt-4">
+    <a class="g-btn g-btn--primary" href="#">Open console</a>
+    <a class="g-btn g-btn--outlined" href="#">Read the docs</a>
+  </div>
+</nav>
+
+<main class="g-main g-main--under-header">
+
+  <!-- Cover: centred headline on a full-bleed field, actions pinned low -->
+  <section class="g-cover" data-g-theme="dark">
+    <div class="g-cover__media g-atmos" aria-hidden="true"></div>
+    <div class="g-cover__scrim" aria-hidden="true"></div>
+    <div class="g-cover__body">
+      <h1 class="g-cover__title">Forecasts you can plan a season around</h1>
+    </div>
+    <div class="g-cover__actions">
+      <a class="g-btn g-btn--primary" href="#updates">Read the launch notes</a>
+      <a class="g-btn g-btn--glass" href="#models">See the models</a>
+    </div>
+  </section>
+
+  <!-- Promo rail: media cards, text on the media, glass secondary button -->
+  <section class="g-section" data-g-rail aria-label="Featured">
+    <div class="g-rail">
+      <article class="g-promo" data-g-theme="dark">
+        <div class="g-promo__media g-atmos g-atmos--green" aria-hidden="true"></div>
+        <div class="g-promo__scrim" aria-hidden="true"></div>
+        <h3 class="g-promo__title">Canopy 3</h3>
+        <p class="g-promo__text">Field-scale rainfall, fourteen days out</p>
+        <div class="g-promo__actions">
+          <a class="g-btn g-btn--primary g-btn--compact" href="#">Learn more</a>
+          <a class="g-btn g-btn--glass g-btn--compact" href="#">Try</a>
+        </div>
+      </article>
+      <article class="g-promo" data-g-theme="dark">
+        <div class="g-promo__media g-atmos g-atmos--violet" aria-hidden="true"></div>
+        <div class="g-promo__scrim" aria-hidden="true"></div>
+        <h3 class="g-promo__title">Tideline</h3>
+        <p class="g-promo__text">Storm surge maps for every harbour wall</p>
+        <div class="g-promo__actions">
+          <a class="g-btn g-btn--primary g-btn--compact" href="#">Learn more</a>
+          <a class="g-btn g-btn--glass g-btn--compact" href="#"><span class="g-icon g-icon--fill">bolt</span>Try</a>
+        </div>
+      </article>
+      <article class="g-promo" data-g-theme="dark">
+        <div class="g-promo__media g-atmos g-atmos--warm" aria-hidden="true"></div>
+        <div class="g-promo__scrim" aria-hidden="true"></div>
+        <h3 class="g-promo__title">Ember</h3>
+        <p class="g-promo__text">Fire weather outlooks, updated every hour</p>
+        <div class="g-promo__actions">
+          <a class="g-btn g-btn--primary g-btn--compact" href="#">Learn more</a>
+          <a class="g-btn g-btn--glass g-btn--compact" href="#">Try</a>
+        </div>
+      </article>
+      <article class="g-promo" data-g-theme="dark">
+        <div class="g-promo__media g-atmos g-atmos--rose" aria-hidden="true"></div>
+        <div class="g-promo__scrim" aria-hidden="true"></div>
+        <h3 class="g-promo__title">Open archive</h3>
+        <p class="g-promo__text">Forty years of reanalysis, free to download</p>
+        <div class="g-promo__actions">
+          <a class="g-btn g-btn--primary g-btn--compact" href="#">Browse the data</a>
+        </div>
+      </article>
+      <article class="g-promo" data-g-theme="dark">
+        <div class="g-promo__media g-atmos g-atmos--ink" aria-hidden="true"></div>
+        <div class="g-promo__scrim" aria-hidden="true"></div>
+        <h3 class="g-promo__title">Orrery for schools</h3>
+        <p class="g-promo__text">Lesson plans built on live forecasts</p>
+        <div class="g-promo__actions">
+          <a class="g-btn g-btn--primary g-btn--compact" href="#">Learn more</a>
+        </div>
+      </article>
+    </div>
+    <div class="g-container g-mt-4">
+      <div class="g-stepper" role="group" aria-label="Scroll featured cards">
+        <button class="g-stepper__btn" data-g-rail-prev aria-label="Previous"><span class="g-icon">chevron_left</span></button>
+        <button class="g-stepper__btn" data-g-rail-next aria-label="Next"><span class="g-icon">chevron_right</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Updates: one feature post beside a ruled list -->
+  <section class="g-section" id="updates">
+    <div class="g-container">
+      <header class="g-head">
+        <div class="g-head__text"><h2 class="g-head__title">Latest updates</h2></div>
+        <a class="g-btn g-btn--outlined g-btn--compact g-head__action" href="#">View all</a>
+      </header>
+      <div class="g-grid">
+        <a class="g-post g-post--feature g-span-6" href="#">
+          <h3 class="g-post__title">Introducing Canopy 3</h3>
+          <div class="g-meta"><time datetime="2026-11">November 2026</time><span>Models</span><span class="g-link">Learn more <span class="g-icon">chevron_right</span></span></div>
+          <div class="g-media g-media--1x1"><div class="g-atmos g-atmos--green"></div></div>
+        </a>
+        <div class="g-post-list g-span-6">
+          <a class="g-post g-post--row" href="#">
+            <div class="g-post__body">
+              <h3 class="g-post__title">Tideline now covers every tidal gauge in the North Sea</h3>
+              <div class="g-meta"><time datetime="2026-11">November 2026</time><span>Models</span><span class="g-link">Learn more <span class="g-icon">chevron_right</span></span></div>
+            </div>
+            <div class="g-media g-media--1x1"><div class="g-atmos g-atmos--violet"></div></div>
+          </a>
+          <a class="g-post g-post--row" href="#">
+            <div class="g-post__body">
+              <h3 class="g-post__title">Opening the station data behind our rainfall models</h3>
+              <div class="g-meta"><time datetime="2026-10">October 2026</time><span>Science</span><span class="g-link">Learn more <span class="g-icon">chevron_right</span></span></div>
+            </div>
+            <div class="g-media g-media--1x1"><div class="g-atmos"></div></div>
+          </a>
+          <a class="g-post g-post--row" href="#">
+            <div class="g-post__body">
+              <h3 class="g-post__title">How Ember scored through a record fire season</h3>
+              <div class="g-meta"><time datetime="2026-10">October 2026</time><span>Research</span><span class="g-link">Learn more <span class="g-icon">chevron_right</span></span></div>
+            </div>
+            <div class="g-media g-media--1x1"><div class="g-atmos g-atmos--warm"></div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="g-divider">
+
+  <!-- Models: two-tone header, icon tiles, micro label over link lists -->
+  <section class="g-section" id="models">
+    <div class="g-container">
+      <header class="g-head">
+        <div class="g-head__text">
+          <h2 class="g-head__title">Models</h2>
+          <p class="g-head__sub">Pick the resolution your decision needs</p>
+        </div>
+        <a class="g-btn g-btn--outlined g-btn--compact g-head__action" href="#">View models</a>
+      </header>
+      <div class="g-cols-4">
+        <article class="g-feature">
+          <div class="g-tile"><span class="g-icon g-icon--fill g-icon--accent">rainy</span><span class="g-badge g-tile__badge">New</span></div>
+          <h3 class="g-feature__title">Canopy</h3>
+          <p class="g-feature__text">Rainfall at one-kilometre resolution</p>
+          <p class="g-eyebrow">Use it in</p>
+          <div class="g-linklist">
+            <a class="g-link" href="#">Console <span class="g-icon">chevron_right</span></a>
+            <a class="g-link" href="#">Forecast API <span class="g-icon">chevron_right</span></a>
+            <a class="g-link" href="#">Notebook kit <span class="g-icon">chevron_right</span></a>
+          </div>
+          <a class="g-link" href="#">Learn more</a>
+        </article>
+        <article class="g-feature">
+          <div class="g-tile"><span class="g-icon g-icon--fill g-icon--accent">waves</span><span class="g-badge g-tile__badge">New</span></div>
+          <h3 class="g-feature__title">Tideline</h3>
+          <p class="g-feature__text">Coastal water levels and surge risk</p>
+          <p class="g-eyebrow">Use it in</p>
+          <div class="g-linklist">
+            <a class="g-link" href="#">Console <span class="g-icon">chevron_right</span></a>
+            <a class="g-link" href="#">Forecast API <span class="g-icon">chevron_right</span></a>
+          </div>
+          <a class="g-link" href="#">Learn more</a>
+        </article>
+        <article class="g-feature">
+          <div class="g-tile"><span class="g-icon g-icon--fill g-icon--accent">local_fire_department</span></div>
+          <h3 class="g-feature__title">Ember</h3>
+          <p class="g-feature__text">Hourly fire weather for land managers</p>
+          <p class="g-eyebrow">Use it in</p>
+          <div class="g-linklist">
+            <a class="g-link" href="#">Console <span class="g-icon">chevron_right</span></a>
+            <a class="g-link" href="#">Alert feeds <span class="g-icon">chevron_right</span></a>
+            <a class="g-link" href="#">Forecast API <span class="g-icon">chevron_right</span></a>
+          </div>
+          <a class="g-link" href="#">Learn more</a>
+        </article>
+        <article class="g-feature">
+          <div class="g-tile"><span class="g-icon g-icon--fill g-icon--accent">air</span></div>
+          <h3 class="g-feature__title">Gust</h3>
+          <p class="g-feature__text">Wind fields for grid operators</p>
+          <p class="g-eyebrow">Use it in</p>
+          <div class="g-linklist">
+            <a class="g-link" href="#">Console <span class="g-icon">chevron_right</span></a>
+            <a class="g-link" href="#">Forecast API <span class="g-icon">chevron_right</span></a>
+          </div>
+          <a class="g-link" href="#">Learn more</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <hr class="g-divider">
+
+  <!-- Field notes: a ruled tab list that drives a media panel -->
+  <section class="g-section" id="field">
+    <div class="g-container">
+      <header class="g-head">
+        <div class="g-head__text">
+          <h2 class="g-head__title">Field notes</h2>
+          <p class="g-head__sub">How teams put the forecasts to work</p>
+        </div>
+        <a class="g-btn g-btn--outlined g-btn--compact g-head__action" href="#">Learn more</a>
+      </header>
+      <div class="g-vtabs" data-g-vtabs>
+        <div class="g-vtabs__list" role="tablist" aria-orientation="vertical">
+          <button class="g-vtabs__tab" aria-controls="note-1" aria-selected="true">
+            <span class="g-vtabs__title">Planting by the fortnight</span>
+            <span class="g-vtabs__desc">A growers' co-op moved its sowing dates using fourteen-day rainfall outlooks.</span>
+          </button>
+          <button class="g-vtabs__tab" aria-controls="note-2">
+            <span class="g-vtabs__title">A harbour that closes on time</span>
+            <span class="g-vtabs__desc">Port staff now shut the flood gates on a forecast, not on a phone call.</span>
+          </button>
+          <button class="g-vtabs__tab" aria-controls="note-3">
+            <span class="g-vtabs__title">Crews where the wind turns</span>
+            <span class="g-vtabs__desc">Fire crews stage equipment a day ahead of a forecast wind shift.</span>
+          </button>
+          <button class="g-vtabs__tab" aria-controls="note-4">
+            <span class="g-vtabs__title">Balancing a windy grid</span>
+            <span class="g-vtabs__desc">Operators schedule reserve power against hour-by-hour wind fields.</span>
+          </button>
+        </div>
+        <div>
+          <div class="g-vtabs__panel g-media g-media--16x9" id="note-1" role="tabpanel"><div class="g-atmos g-atmos--green"></div><button class="g-btn g-btn--glass g-btn--icon g-play" data-g-theme="dark" aria-label="Play film"><span class="g-icon g-icon--fill">play_arrow</span></button></div>
+          <div class="g-vtabs__panel g-media g-media--16x9" id="note-2" role="tabpanel" hidden><div class="g-atmos g-atmos--violet"></div></div>
+          <div class="g-vtabs__panel g-media g-media--16x9" id="note-3" role="tabpanel" hidden><div class="g-atmos g-atmos--warm"></div></div>
+          <div class="g-vtabs__panel g-media g-media--16x9" id="note-4" role="tabpanel" hidden><div class="g-atmos"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote: a tonal block, large regular-weight text -->
+  <section class="g-section g-section--last" id="about">
+    <div class="g-container">
+      <figure class="g-quote">
+        <blockquote class="g-quote__text">“We stopped asking whether it would rain and started asking how sure we were.”</blockquote>
+        <figcaption>
+          <div class="g-quote__name">Imani Okafor</div>
+          <div class="g-quote__role">Operations lead, Riverbend Growers</div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<footer class="g-footer">
+  <div class="g-container">
+    <div class="g-footer__social">
+      <span>Follow us</span>
+      <div class="g-row">
+        <a class="g-btn g-btn--text g-btn--icon" href="#" aria-label="Newsletter"><span class="g-icon">mail</span></a>
+        <a class="g-btn g-btn--text g-btn--icon" href="#" aria-label="Feed"><span class="g-icon">rss_feed</span></a>
+        <a class="g-btn g-btn--text g-btn--icon" href="#" aria-label="Podcast"><span class="g-icon">podcasts</span></a>
+        <a class="g-btn g-btn--text g-btn--icon" href="#" aria-label="Community"><span class="g-icon">forum</span></a>
+      </div>
+    </div>
+    <form class="g-footer__signup" onsubmit="return false">
+      <label class="g-small" for="signup">Sign up for forecast notes, once a month</label>
+      <div class="g-input-group">
+        <input id="signup" type="email" placeholder="Your email address" autocomplete="email">
+        <button class="g-btn g-btn--primary g-btn--compact" type="submit"><span class="g-icon">mail</span>Sign up</button>
+      </div>
+    </form>
+    <div class="g-footer__main">
+      <p class="g-footer__statement">Weather you can act on, for everyone who works outdoors</p>
+      <div class="g-footer__cols">
+        <div class="g-footer__col">
+          <h2 class="g-footer__heading">Models</h2>
+          <a class="g-footer__link" href="#"><span class="g-icon">rainy</span>Canopy</a>
+          <a class="g-footer__link" href="#"><span class="g-icon">waves</span>Tideline</a>
+          <a class="g-footer__link" href="#"><span class="g-icon">local_fire_department</span>Ember</a>
+          <a class="g-footer__link" href="#"><span class="g-icon">air</span>Gust</a>
+        </div>
+        <div class="g-footer__col">
+          <h2 class="g-footer__heading">Research</h2>
+          <a class="g-footer__link" href="#">Publications</a>
+          <a class="g-footer__link" href="#">Verification scores</a>
+          <a class="g-footer__link" href="#">Open archive</a>
+        </div>
+        <div class="g-footer__col">
+          <h2 class="g-footer__heading">Company</h2>
+          <a class="g-footer__link" href="#">About</a>
+          <a class="g-footer__link" href="#">Careers</a>
+          <a class="g-footer__link" href="#">Field notes</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="g-container">
+    <div class="g-footer__legal">
+      <a class="g-logo" href="#" aria-label="Orrery home">
+        <svg class="g-logo__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.25" stroke="currentColor" stroke-width="1.5"/><circle cx="18.6" cy="7" r="2.4" fill="currentColor"/></svg>
+        Orrery
+      </a>
+      <div class="g-footer__legal-links">
+        <a class="g-footer__link" href="#">About Orrery</a>
+        <a class="g-footer__link" href="#">Privacy</a>
+        <a class="g-footer__link" href="#">Terms</a>
+        <a class="g-footer__link" href="#">Manage cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script defer src="behavior.js"></script>
+</body>
+</html>

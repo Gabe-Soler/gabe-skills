@@ -1,0 +1,39 @@
+/* GSDesign tokens — derived from citypin.pages.dev */
+:root {
+  /* ink & text */
+  --gs-ink: #12110d;
+  --gs-text: #4a4a4a;
+  --gs-muted: #434343;
+  --gs-grey: #6b6b6b;
+  --gs-placeholder: #a3a3a3;
+  /* lines */
+  --gs-line: #e5e5e5;
+  --gs-line-soft: #ececec;
+  --gs-line-hover: #c4c4c4;
+  /* surfaces */
+  --gs-bg: #fff;
+  --gs-card: #f7f7f7;
+  --gs-segment: #f2f2f2;
+  --gs-media: #e9e9e9;
+  --gs-cream: #faf6ef;
+  --gs-cream-end: #fdfaf5;
+  /* accent */
+  --gs-accent: #0098f6;
+  --gs-accent-hover: #0086dc;
+  --gs-accent-ring: rgba(0,152,246,.16);
+  --gs-highlight: #fd9d24;
+  /* type */
+  --gs-font-display: Manrope, system-ui, sans-serif;
+  --gs-font-body: Inter, system-ui, -apple-system, sans-serif;
+  /* shape */
+  --gs-pill: 100px;
+  --gs-radius-card: 24px;
+  --gs-radius-media: 16px;
+  /* layout */
+  --gs-wrap: 1040px;
+  --gs-gutter: 20px;
+  --gs-gap: 16px;
+  --gs-section: clamp(64px, 10vw, 120px);
+  /* motion */
+  --gs-fast: .15s;
+}

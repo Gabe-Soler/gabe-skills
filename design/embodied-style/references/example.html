@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loomwork — Embodied style example</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@1&display=swap">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body class="e-page">
+
+<!-- Icon sprite (simple solid glyphs, white on teal tiles) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 30 30"><path d="M9 15h12m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 20 20"><rect x="3" y="3" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="11" y="3" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="3" y="11" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="11" y="11" width="6" height="6" rx="3" fill="currentColor"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 20 20"><path d="M10 3a7 7 0 0 0-7 7c0 1.6.5 3 1.4 4.2h11.2A7 7 0 0 0 10 3Zm.9 7.9a1.3 1.3 0 1 1-1.6-1.8l3.4-2.6-1.8 4.4Z" fill="currentColor"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 20 20"><path d="M13.6 2.6a4.4 4.4 0 0 0-4.9 5.9L3 14.2a1.6 1.6 0 1 0 2.3 2.3l5.7-5.7a4.4 4.4 0 0 0 5.9-4.9l-2.6 2.6-2.2-.6-.6-2.2 2.1-3.1Z" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 20 20"><path d="M6.3 2.5 8 6.2 6.6 7.6a9.6 9.6 0 0 0 5.8 5.8L13.8 12l3.7 1.7-.6 2.8c-.1.6-.7 1-1.3 1C9 17.5 2.5 11 2.5 4.4c0-.6.4-1.2 1-1.3l2.8-.6Z" fill="currentColor"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 20 20"><path d="M4 7.5h12M4 12.5h8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 20 20"><rect x="5" y="5" width="10" height="10" rx="2" fill="currentColor"/><path d="M8 2v2m4-2v2M8 16v2m4-2v2M2 8h2m-2 4h2m12-4h2m-2 4h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="i-arm" viewBox="0 0 20 20"><path d="M4 17h8v-2H9.6l1.9-6.2 3.2-1.4a1.8 1.8 0 1 0-1-1.8l-3.6 1.6a1.5 1.5 0 0 0-.8.9L7.2 15H4v2Z" fill="currentColor"/></symbol>
+  <symbol id="i-person" viewBox="0 0 40 40"><circle cx="20" cy="10" r="5" fill="currentColor"/><path d="M13 19a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v7h-3v10h-8V26h-3v-7Z" fill="currentColor"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 40 40"><path d="M20 8a12 12 0 1 1-11.3 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="m5 13 4 4 4-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 40 40"><rect x="10" y="10" width="20" height="20" rx="4" fill="currentColor"/><path d="M16 4v4m8-4v4m-8 24v4m8-4v4M4 16h4m-4 8h4m24-8h4m-4 8h4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+</svg>
+
+<!-- ============ Header ============ -->
+<header class="e-header">
+  <div class="e-header__bar">
+    <a class="e-logo" href="#" aria-label="Loomwork home">
+      <svg viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="31" cy="14" r="7.5" fill="currentColor"/></svg>
+      <span class="e-logo__word">loomwork</span>
+    </a>
+    <div class="e-header__menu" id="site-menu">
+      <nav class="e-header__nav" aria-label="Main">
+        <a class="e-header__link e-link-grow" href="#platform">Platform</a>
+        <a class="e-header__link e-link-grow" href="#rollout">Rollout</a>
+        <a class="e-header__link e-link-grow" href="#careers">Careers</a>
+      </nav>
+    </div>
+    <div class="e-header__actions">
+      <a class="e-btn e-btn--sm" href="#contact"><span class="e-btn__label"><span>Contact</span></span></a>
+      <a class="e-icon-btn" href="tel:+410000000" aria-label="Call us"><svg><use href="#i-phone"/></svg></a>
+      <button class="e-burger" data-e-menu-toggle aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main class="e-main">
+
+<!-- ============ Hero slab ============ -->
+<section class="e-hero">
+  <div class="e-shell">
+    <div class="e-slab e-hero__slab">
+      <div class="e-hero__stage">
+        <h1 class="e-hero__title e-statement" data-e-split>
+          <span class="e-statement__strong">Hands for the hard part.</span>
+          <span class="e-statement__light">Automation that fits your floor</span>
+        </h1>
+        <div class="e-hero__media-wrap">
+          <div class="e-hero__media e-ph--teal" data-e-hero-expand role="img" aria-label="Placeholder hero media"></div>
+        </div>
+      </div>
+
+      <div class="e-trio">
+        <div class="e-trio__item" data-e-animate="fade-up">
+          <span class="e-tile e-tile--l"><svg><use href="#i-grid"/></svg></span>
+          <div class="e-trio__text">
+            <h3 class="e-h5">Fits existing lines</h3>
+            <p class="e-body">No new conveyors, no cages. Cells drop into the space you already run.</p>
+          </div>
+        </div>
+        <div class="e-trio__item" data-e-animate="fade-up" data-e-delay="0.1">
+          <span class="e-tile e-tile--l"><svg><use href="#i-gauge"/></svg></span>
+          <div class="e-trio__text">
+            <h3 class="e-h5">Measured from day one</h3>
+            <p class="e-body">Every pick is logged. You see cycle time and yield before you sign anything.</p>
+          </div>
+        </div>
+        <div class="e-trio__item" data-e-animate="fade-up" data-e-delay="0.2">
+          <span class="e-tile e-tile--l"><svg><use href="#i-wrench"/></svg></span>
+          <div class="e-trio__text">
+            <h3 class="e-h5">Supported on site</h3>
+            <p class="e-body">An engineer stays through the pilot. Then we scale at your pace.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="e-actions">
+        <a class="e-btn" href="#contact">
+          <span class="e-btn__label"><span>Book a site visit</span></span>
+          <span class="e-btn__icon"><span class="e-btn__arrow"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></span>
+        </a>
+        <a class="e-btn e-btn--secondary" href="#"><span class="e-btn__label"><span>Read the case study</span></span></a>
+      </div>
+
+      <div class="e-section" style="--e-section: var(--e-s-80)">
+        <h2 class="e-h5" style="text-align:center">Working with teams at</h2>
+        <div class="e-marquee e-marquee--bleed" data-e-marquee style="margin-top: var(--e-s-40)">
+          <div class="e-marquee__track">
+            <div class="e-logo-card"><strong style="font-size:2rem;letter-spacing:-.04em">Northfield</strong></div>
+            <div class="e-logo-card"><strong style="font-size:2rem;font-weight:900;letter-spacing:.08em">CALDER</strong></div>
+            <div class="e-logo-card"><strong style="font-size:2rem;font-weight:400;font-style:italic">Ossian Labs</strong></div>
+            <div class="e-logo-card"><strong style="font-size:1.75rem;letter-spacing:.2em">VERA·TEK</strong></div>
+            <div class="e-logo-card"><strong style="font-size:2rem;font-weight:300">brightmill</strong></div>
+            <div class="e-logo-card"><strong style="font-size:2rem;letter-spacing:-.02em">Hollin &amp; Co</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Media card with tabs ============ -->
+<section class="e-section" id="platform">
+  <div class="e-head">
+    <h2 class="e-h2" data-e-split>Where Loomwork runs today</h2>
+  </div>
+  <div class="e-shell">
+    <div class="e-mediacard" data-e-tabs data-e-autoplay="7000">
+      <div class="e-mediacard__panel is-active" role="tabpanel" id="mc-1" aria-labelledby="mc-t1">
+        <div class="e-mediacard__bg e-ph"></div>
+        <div class="e-mediacard__box">
+          <span class="e-tile"><svg><use href="#i-wrench"/></svg></span>
+          <div style="display:flex;flex-direction:column;gap:1rem">
+            <p class="e-lede">Mixed-part kitting and light assembly. Picks, places and fastens across short runs without retooling.</p>
+            <ul class="e-chips"><li class="e-chip">Kitting</li><li class="e-chip">Fastening</li><li class="e-chip">Packing</li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="e-mediacard__panel" role="tabpanel" id="mc-2" aria-labelledby="mc-t2">
+        <div class="e-mediacard__bg e-ph--warm"></div>
+        <div class="e-mediacard__box">
+          <span class="e-tile"><svg><use href="#i-arm"/></svg></span>
+          <div style="display:flex;flex-direction:column;gap:1rem">
+            <p class="e-lede">Sample handling in shared labs. Opens, scans and racks tubes next to the people who run the bench.</p>
+            <ul class="e-chips"><li class="e-chip">Racking</li><li class="e-chip">Scanning</li><li class="e-chip">Decapping</li></ul>
+          </div>
+        </div>
+      </div>
+      <div class="e-mediacard__tabs" role="tablist" aria-label="Use cases">
+        <button class="e-mediacard__tab" role="tab" id="mc-t1" aria-controls="mc-1" aria-selected="true">Kitting &amp; assembly<span class="e-progress"></span></button>
+        <button class="e-mediacard__tab" role="tab" id="mc-t2" aria-controls="mc-2" aria-selected="false">Lab handling<span class="e-progress"></span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Product slab: pill tabs, grey card, flow ============ -->
+<section class="e-section">
+  <div class="e-head">
+    <h2 class="e-h2" data-e-split>One stack, from sensor to schedule</h2>
+    <p class="e-lede" data-e-animate="fade-up">You bring the process. We bring the cell, the software and the people to keep it running.</p>
+  </div>
+  <div class="e-shell">
+    <div class="e-slab" data-e-tabs>
+      <div class="e-tabs__list" role="tablist" aria-label="Stack layers">
+        <button class="e-tab" role="tab" id="pt-1" aria-controls="pp-1" aria-selected="true"><span class="e-tab__name">Software</span><span class="e-tab__note">(planning &amp; control)</span></button>
+        <button class="e-tab" role="tab" id="pt-2" aria-controls="pp-2" aria-selected="false"><span class="e-tab__name">Hardware</span><span class="e-tab__note">(cells &amp; tooling)</span></button>
+      </div>
+      <div class="e-tabpanel is-active" role="tabpanel" id="pp-1" aria-labelledby="pt-1">
+        <div class="e-card">
+          <div class="e-card__head">
+            <h3 class="e-h4">Control layer</h3>
+            <p class="e-lede">Operators teach a task once. The cell repeats it, flags what it is unsure of, and gets faster every shift.</p>
+          </div>
+          <div class="e-flow" style="margin-top: var(--e-s-80)">
+            <article class="e-subcard">
+              <span class="e-tile e-tile--xl e-subcard__media"><svg><use href="#i-person"/></svg></span>
+              <div><h4 class="e-subcard__title">Operator in the loop</h4><p class="e-subcard__text">A person approves edge cases from a tablet. Nothing ships unchecked.</p></div>
+            </article>
+            <div class="e-pulse" aria-hidden="true">
+              <div class="e-pulse__line"><i class="e-pulse__dot"></i><i class="e-pulse__track"></i><i class="e-pulse__dash"></i></div>
+              <div class="e-pulse__line"><i class="e-pulse__dot"></i><i class="e-pulse__track"></i><i class="e-pulse__dash"></i></div>
+            </div>
+            <article class="e-subcard">
+              <span class="e-tile e-tile--xl e-subcard__media"><svg><use href="#i-loop"/></svg></span>
+              <div><h4 class="e-subcard__title">Learns on the line</h4><p class="e-subcard__text">Corrections become training data the same afternoon.</p></div>
+            </article>
+            <div class="e-pulse" aria-hidden="true">
+              <div class="e-pulse__line"><i class="e-pulse__dot"></i><i class="e-pulse__track"></i><i class="e-pulse__dash"></i></div>
+              <div class="e-pulse__line"><i class="e-pulse__dot"></i><i class="e-pulse__track"></i><i class="e-pulse__dash"></i></div>
+            </div>
+            <article class="e-subcard">
+              <span class="e-tile e-tile--xl e-subcard__media"><svg><use href="#i-chip"/></svg></span>
+              <div><h4 class="e-subcard__title">Runs at the edge</h4><p class="e-subcard__text">Models run on the cell itself. No cloud round-trip on the critical path.</p></div>
+            </article>
+          </div>
+        </div>
+      </div>
+      <div class="e-tabpanel" role="tabpanel" id="pp-2" aria-labelledby="pt-2" hidden>
+        <div class="e-card">
+          <div class="e-card__head">
+            <h3 class="e-h4">Cell hardware</h3>
+            <p class="e-lede">Two arm sizes and a tool rack. Every cell fits through a standard door.</p>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.5rem;margin-top:var(--e-s-40)">
+            <div class="e-subcard" style="min-height:0"><div class="e-stat__num">0.6 m</div><p class="e-stat__label">Compact reach</p></div>
+            <div class="e-subcard" style="min-height:0"><div class="e-stat__num">1.1 m</div><p class="e-stat__label">Standard reach</p></div>
+            <div class="e-subcard" style="min-height:0"><div class="e-stat__num">12</div><p class="e-stat__label">Tool slots per rack</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="e-actions" style="margin-top: var(--e-s-48)">
+        <a class="e-btn" href="#contact"><span class="e-btn__label"><span>Talk to an engineer</span></span><span class="e-btn__icon"><span class="e-btn__arrow"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Dark section: split heading + reel ============ -->
+<section class="e-section" data-e-dark>
+  <div class="e-container e-head-split">
+    <h2 class="e-h2" data-e-split>Out on real floors</h2>
+    <p class="e-lede" data-e-animate="fade-up">Cells at work in plants, labs and warehouses, running next to the people who know the job.</p>
+  </div>
+  <div class="e-marquee e-reel" data-e-marquee data-e-speed="24">
+    <div class="e-marquee__track">
+      <div class="e-reel__item e-ph"></div>
+      <div class="e-reel__item e-ph--warm"></div>
+      <div class="e-reel__item e-ph--teal"></div>
+      <div class="e-reel__item e-ph--dark"></div>
+      <div class="e-reel__item e-ph"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Split ============ -->
+<section class="e-section" id="careers">
+  <div class="e-head">
+    <h2 class="e-h2" data-e-split>Built by a small team</h2>
+  </div>
+  <div class="e-shell">
+    <div class="e-split">
+      <div class="e-split__media e-ph--warm" role="img" aria-label="Placeholder team photo"></div>
+      <div class="e-slab e-split__body">
+        <div class="e-split__text">
+          <h3 class="e-h3">The people behind the cells</h3>
+          <p class="e-body-m">Controls engineers, roboticists and former line leads. We have shipped automation into plants for more than a decade.</p>
+          <p class="e-body-m">We care about one number: hours your team gets back each week.</p>
+        </div>
+        <a class="e-btn e-btn--secondary" href="#"><span class="e-btn__label"><span>Meet the team</span></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Steps ============ -->
+<section class="e-section" id="rollout">
+  <div class="e-head">
+    <h2 class="e-h2" data-e-split>How a rollout works</h2>
+  </div>
+  <div class="e-container">
+    <ol class="e-steps">
+      <li class="e-step" data-e-animate="fade-up">
+        <span class="e-num-xl">01</span>
+        <div class="e-step__content">
+          <span class="e-tile e-tile--white"><svg><use href="#i-gauge"/></svg></span>
+          <h3 class="e-h3">Site visit</h3>
+          <p class="e-body-m">We walk the line, time the tasks and agree on what success looks like.</p>
+        </div>
+      </li>
+      <li class="e-step" data-e-animate="fade-up" data-e-delay="0.1">
+        <span class="e-num-xl">02</span>
+        <div class="e-step__content">
+          <span class="e-tile e-tile--white"><svg><use href="#i-arm"/></svg></span>
+          <h3 class="e-h3">Four-week pilot</h3>
+          <p class="e-body-m">One cell, one task, real shifts. You get a weekly report against the targets.</p>
+        </div>
+      </li>
+      <li class="e-step" data-e-animate="fade-up" data-e-delay="0.2">
+        <span class="e-num-xl">03</span>
+        <div class="e-step__content">
+          <span class="e-tile e-tile--white"><svg><use href="#i-grid"/></svg></span>
+          <h3 class="e-h3">Scale out</h3>
+          <p class="e-body-m">Add cells as the numbers hold. Support stays on call.</p>
+        </div>
+      </li>
+    </ol>
+    <div class="e-actions" style="margin-top: var(--e-s-48)">
+      <a class="e-btn" href="#contact"><span class="e-btn__label"><span>Start with a visit</span></span><span class="e-btn__icon"><span class="e-btn__arrow"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Contact ============ -->
+<section class="e-section" id="contact">
+  <div class="e-shell">
+    <div class="e-slab e-slab--flush e-contact">
+      <div class="e-contact__intro">
+        <h2 class="e-h2" data-e-split>Let's talk</h2>
+        <p class="e-lede">Tell us about the task. We reply within one working day.</p>
+      </div>
+      <form class="e-form" onsubmit="event.preventDefault()">
+        <div class="e-field">
+          <input class="e-field__input" id="f-name" name="name" placeholder="Enter your name" autocomplete="name">
+          <label class="e-field__label" for="f-name">Name</label>
+        </div>
+        <div class="e-field">
+          <input class="e-field__input" id="f-email" name="email" type="email" placeholder="Enter your email" required autocomplete="email">
+          <label class="e-field__label" for="f-email">Email<span class="e-req">*</span></label>
+        </div>
+        <div class="e-field">
+          <textarea class="e-field__input" id="f-msg" name="message" placeholder="What should the cell do?"></textarea>
+          <label class="e-field__label" for="f-msg">Message</label>
+        </div>
+        <label class="e-check"><input type="checkbox" required><span>I agree to the processing of my data under the <a class="e-link" href="#">privacy policy</a></span></label>
+        <button class="e-btn" type="submit"><span class="e-btn__label"><span>Send</span></span><span class="e-btn__icon"><span class="e-btn__arrow"><svg><use href="#i-arrow"/></svg><svg><use href="#i-arrow"/></svg></span></span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ Footer ============ -->
+<footer class="e-footer">
+  <div class="e-container e-footer__grid">
+    <div class="e-footer__left">
+      <a class="e-logo" href="#">
+        <svg viewBox="0 0 40 28" aria-hidden="true"><rect x="1.5" y="1.5" width="25" height="25" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="31" cy="14" r="7.5" fill="currentColor"/></svg>
+        loomwork
+      </a>
+      <div class="e-footer__contact">
+        <p class="e-footer__label">Contact</p>
+        <div>
+          <a class="e-h3 e-link-grow" href="tel:+410000000">+41 00 000 00 00</a><br>
+          <a class="e-h3 e-link-grow" href="mailto:hello@example.com">hello@example.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="e-footer__right">
+      <div class="e-footer__col e-footer__col--end">
+        <a class="e-link-grow" href="#">Privacy policy</a>
+        <a class="e-link-grow" href="#">Terms of service</a>
+      </div>
+      <span class="e-footer__divider" aria-hidden="true"></span>
+      <div class="e-footer__col e-footer__col--between">
+        <div class="e-footer__col">
+          <p class="e-footer__label">Socials</p>
+          <a class="e-link-grow" href="#">LinkedIn</a>
+          <a class="e-link-grow" href="#">YouTube</a>
+        </div>
+        <p class="e-footer__rights">© 2026 Loomwork. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="motion.js" defer></script>
+</body>
+</html>

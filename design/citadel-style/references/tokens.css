@@ -1,0 +1,36 @@
+/* Citadel-style tokens — measured from citadelsecurities.com (rendered at 1440px, Sep 2026) */
+:root {
+  /* blues */
+  --cs-blue: #1c409b;          /* brand band, stat numbers, primary button, hero panel */
+  --cs-blue-link: #144aa5;     /* inline links, outlined arrow buttons */
+  --cs-blue-hover: #1258cd;    /* link hover */
+  --cs-navy: #08225a;          /* nav links, text on cyan */
+  --cs-footer: #181739;        /* footer, deep indigo */
+  /* accent */
+  --cs-cyan: #6ee8e9;          /* CTA on blue, hover fill for blue buttons + arrow circles, hero accent bar */
+  /* neutrals */
+  --cs-ink: #101213;           /* headlines, lede, card titles */
+  --cs-text: #373a3c;          /* default body text */
+  --cs-meta: #696969;          /* byline source, secondary meta */
+  --cs-line: #bfc2c5;          /* list dividers */
+  --cs-line-soft: #d0d1d4;     /* stat column rules */
+  --cs-panel: #efefef;         /* inset grey panel (news, callouts) */
+  --cs-bg: #fff;
+  --cs-on-dark-muted: rgba(255,255,255,.62);
+  --cs-on-dark-line: rgba(255,255,255,.3);
+  /* type */
+  --cs-font: "Aktiv Grotesk", aktiv-grotesk, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cs-font-body: "Aktiv Grotesk", aktiv-grotesk, "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* shape */
+  --cs-pill: 43px;
+  /* layout */
+  --cs-max: 1440px;
+  --cs-gutter: clamp(24px, 3.9vw, 56px);     /* 56px at 1440, 24px on phones */
+  --cs-col-gap: 16px;
+  --cs-section: clamp(56px, 7vw, 104px);     /* vertical space between white sections */
+  --cs-band-pad: clamp(56px, 5.6vw, 80px);   /* top padding inside blue bands */
+  /* motion */
+  --cs-ease: cubic-bezier(.39,.57,.56,1);
+  --cs-ease-draw: cubic-bezier(.5,0,.1,1);
+  --cs-fast: .15s;
+}

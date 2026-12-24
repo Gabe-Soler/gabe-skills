@@ -1,0 +1,246 @@
+/* ==========================================================================
+   Embodied style — design tokens
+   Measured from the live embodiedai.ch stylesheet + computed styles (Nov 2026).
+   Copy this file, or map the values into the project's own token system.
+
+   FONTS — load with TWO separate links (Fontshare's combined query returns the
+   wrong families):
+     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap">
+     <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@1&display=swap">
+   Hosts that only allow Google Fonts (e.g. claude.ai artifacts):
+     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&family=Sora:wght@300;400&display=swap">
+   Both families are free (ITF Free Font License / OFL).
+
+   SIZING — every size interpolates linearly from the measured mobile value
+   (≤480px) to the measured desktop value (≥1440px) via --e-fl. The source
+   instead rescales the root font-size by 100vw/1440, which drops body text to
+   ~7–8px at tablet widths; this file keeps the proportions without that bug.
+   Tokens assume 1rem = 16px. If the project sets html{font-size:62.5%}, convert.
+   ========================================================================== */
+
+:root {
+  /* 0px at ≤480px viewport → 1px at ≥1440px. Use as calc(MIN + DELTA * var(--e-fl)). */
+  --e-fl: clamp(0px, (100vw - 480px) / 960, 1px);
+
+  /* ---------- Primitive colours (exact source values) ---------- */
+  --e-c-ink: #0c0c0c;                       /* text--black-100 */
+  --e-c-page: #f5f4f2;                      /* bg--light-gray: warm grey page */
+  --e-c-white: #ffffff;                     /* slab */
+  --e-c-charcoal: #181a1b;                  /* bg--dark-blue: dark page state, chips, footer */
+  --e-c-night: #04060a;                     /* bg--dark: deepest dark */
+  --e-c-cyan: #74e4ff;                      /* button--primary-bg */
+  --e-c-cyan-hover: #55deff;
+  --e-c-cyan-press: #3cd9ff;
+  --e-c-sky: #74d5ff;                       /* progress lines, accents on dark */
+  --e-c-teal: #2584ad;                      /* icon tiles, connector dots */
+  --e-c-orange: #fa512e;                    /* selected / active state, required marks */
+  --e-c-slate: #546164;                     /* secondary button, icon buttons */
+  --e-c-slate-hover: #435256;
+  --e-c-slate-press: #39474a;
+  --e-c-stroke: #eeeeee;                    /* stroke--light-gray */
+  --e-c-stroke-strong: #cdcecf;             /* stroke--gray (checkbox) */
+  --e-c-dot: #a4a7a8;                       /* step-line dots */
+  --e-c-meta: #9ea2a8;                      /* text--gray */
+  --e-c-error: #ff2b2b;
+  --e-c-focus: #2265ad;                     /* stroke--focused */
+  --e-c-brand: var(--e-c-ink);              /* the project's own brand colour: logo mark + imagery only */
+
+  /* ---------- Semantic tokens (light surfaces) ---------- */
+  --e-bg: var(--e-c-page);                  /* page */
+  --e-surface: var(--e-c-white);            /* slab */
+  --e-surface-2: var(--e-c-page);           /* grey card / field inside a slab */
+  --e-text: var(--e-c-ink);                 /* headings, labels */
+  --e-text-2: rgb(12 12 12 / .7);           /* body copy (default) */
+  --e-text-3: rgb(12 12 12 / .6);           /* secondary, inactive tabs, nav */
+  --e-text-4: rgb(12 12 12 / .4);           /* placeholder, disabled */
+  --e-line: var(--e-c-stroke);              /* card/field strokes */
+  --e-line-2: rgb(12 12 12 / .1);           /* tracks, hairlines */
+  --e-line-3: rgb(12 12 12 / .3);           /* tertiary button stroke */
+  --e-fill-3: rgb(12 12 12 / .03);          /* faint fill (mobile tabs) */
+  --e-active: var(--e-c-orange);            /* selected tab / accordion / checkbox */
+  --e-active-hover: rgb(250 81 46 / .7);
+  --e-active-bg: rgb(250 81 46 / .05);
+  --e-active-bg-hover: rgb(250 81 46 / .1);
+  --e-progress: var(--e-c-sky);
+
+  /* on-dark / on-media text */
+  --e-on-dark: #ffffff;
+  --e-on-dark-2: rgb(255 255 255 / .7);
+  --e-on-dark-3: rgb(255 255 255 / .6);
+  --e-on-dark-4: rgb(255 255 255 / .3);
+  --e-on-dark-line: rgb(255 255 255 / .2);
+
+  /* ---------- Gradients (source :root embed) ---------- */
+  --e-gr-angular: conic-gradient(from 63deg at 56.14% 41.62%, #181a1b 54deg, #74d5ff 180deg);
+  --e-gr-angular-dark: conic-gradient(from 63deg at 56.14% 41.62%, #0c0c0c 0deg, #384349 180deg);
+  --e-gr-stroke: linear-gradient(270deg, rgb(12 12 12 / .3) 0%, rgb(12 12 12 / .24) 10%, rgb(12 12 12 / .06) 100%);
+  --e-gr-stroke-white: linear-gradient(270deg, #fff 0%, rgb(255 255 255 / .8) 10%, rgb(255 255 255 / .2) 100%);
+  --e-gr-line: linear-gradient(90deg, rgb(0 0 0 / .3), rgb(0 0 0 / .2) 10%, rgb(0 0 0 / .1));  /* step line */
+  --e-gr-media-foot: linear-gradient(rgb(12 12 12 / 0) 50%, rgb(12 12 12 / .9));
+  --e-gr-media-scrim: linear-gradient(180deg, rgb(4 6 10 / .55) 0%, rgb(4 6 10 / .1) 40%, rgb(4 6 10 / .65) 100%);
+
+  /* ---------- Typography ---------- */
+  --e-font: "Satoshi Variable", "Satoshi", "Figtree", "Helvetica Neue", Arial, sans-serif;
+  --e-font-num: "Clashdisplay Variable", "Clash Display", "Sora", "Satoshi", Arial, sans-serif;
+
+  /*            MIN(≤480)          DELTA            → MAX(≥1440) */
+  --e-fs-h1-big:  calc(3.75rem  + 50 * var(--e-fl));   /* 60 → 110 */
+  --e-fs-h1:      calc(2.125rem + 40 * var(--e-fl));   /* 34 → 74  */
+  --e-fs-h2:      calc(2.25rem  + 16 * var(--e-fl));   /* 36 → 52  */
+  --e-fs-h3:      calc(1.75rem  +  8 * var(--e-fl));   /* 28 → 36  */
+  --e-fs-h4:      calc(1.25rem  +  8 * var(--e-fl));   /* 20 → 28  */
+  --e-fs-h5:      calc(1.125rem +  6 * var(--e-fl));   /* 18 → 24  */
+  --e-fs-num-xl:  calc(2.75rem  + 20 * var(--e-fl));   /* 44 → 64  Clash */
+  --e-fs-num-l:   calc(2.5rem   +  8 * var(--e-fl));   /* 40 → 48  Clash */
+  --e-fs-num-m:   calc(2rem     +  8 * var(--e-fl));   /* 32 → 40  Clash */
+  --e-fs-num-s:   calc(1.5rem   +  4 * var(--e-fl));   /* 24 → 28  Clash */
+  --e-fs-body-l:  calc(1.125rem +  2 * var(--e-fl));   /* 18 → 20  lede */
+  --e-fs-body-m:  calc(1rem     +  2 * var(--e-fl));   /* 16 → 18  */
+  --e-fs-body-s:  calc(.875rem  +  2 * var(--e-fl));   /* 14 → 16  default body */
+  --e-fs-body-xs: calc(.75rem   +  2 * var(--e-fl));   /* 12 → 14  */
+  --e-fs-ctl-xl:  calc(1rem     +  2 * var(--e-fl));   /* 16 → 18  tab labels */
+  --e-fs-ctl-l:   calc(.875rem  +  2 * var(--e-fl));   /* 14 → 16  button label */
+  --e-fs-ctl-m:   calc(.75rem   +  2 * var(--e-fl));   /* 12 → 14  */
+  --e-fs-ctl-s:   calc(.6875rem +  1 * var(--e-fl));   /* 11 → 12  chips, field labels (source floor 10px; raised to 11 for legibility) */
+
+  --e-lh-h1: .97;
+  --e-lh-h2: .96;
+  --e-lh-h45: 1;
+  --e-lh-num: 1.02;
+  --e-lh-body: 1.4;
+
+  --e-ls-h1: -.04em;
+  --e-ls-h2: -.05em;
+  --e-ls-h3: -.02em;
+  --e-ls-num: -.03em;
+  --e-ls-ctl: .02em;        /* button labels */
+  --e-ls-caps: .0313rem;    /* chips, small caps labels (≈0.5px) */
+
+  /* ---------- Radii (concentric: slab → media → card → field → tile → chip) ---------- */
+  --e-r-slab:  calc(1.5rem  + 16 * var(--e-fl));  /* 24 → 40 */
+  --e-r-media: calc(1.25rem + 10 * var(--e-fl));  /* 20 → 30 */
+  --e-r-card:  calc(1rem    +  8 * var(--e-fl));  /* 16 → 24 */
+  --e-r-sub:   calc(.75rem  + 12 * var(--e-fl));  /* 12 → 24  white sub-card inside grey card */
+  --e-r-field: 1.25rem;                           /* 20 */
+  --e-r-header: 1rem;                             /* 16 floating header bar */
+  --e-r-tile:  .875rem;                           /* 14 icon tile */
+  --e-r-tile-l: .75rem;                           /* 12 big icon tile (56px) */
+  --e-r-chip:  .5rem;                             /* 8 */
+  --e-r-check: .375rem;                           /* 6 */
+  --e-r-pill:  100vmax;
+
+  /* ---------- Spacing ---------- */
+  --e-gutter-slab: calc(.25rem + 4 * var(--e-fl)); /* 4 → 8  page edge → slab */
+  --e-gutter:      calc(1.25rem + 20 * var(--e-fl)); /* 20 → 40 page edge → free text */
+  --e-slab-max: 88.5rem;                            /* 1416 */
+  --e-container: 85rem;                             /* 1360 */
+  --e-slab-pad:   calc(1rem  + 12 * var(--e-fl));   /* 16 → 28 */
+  --e-slab-pad-b: calc(2.5rem + 8 * var(--e-fl));   /* 40 → 48 */
+  --e-gap-slab: .5rem;                              /* 8  between side-by-side slabs */
+  --e-section:  calc(3.75rem + 60 * var(--e-fl));   /* 60 → 120 between sections */
+  --e-head-gap: calc(1.25rem + 20 * var(--e-fl));   /* 20 → 40 section heading → content */
+  --e-header-h: 5.375rem;                           /* 86 */
+  --e-nav-h: 3.875rem;                              /* 62 */
+
+  /* spacer scale (source --_spacers) */
+  --e-s-2: .125rem; --e-s-4: .25rem; --e-s-6: .375rem; --e-s-8: .5rem; --e-s-10: .625rem;
+  --e-s-12: .75rem; --e-s-16: 1rem; --e-s-20: 1.25rem; --e-s-24: 1.5rem; --e-s-28: 1.75rem;
+  --e-s-32: 2rem; --e-s-36: 2.25rem; --e-s-40: 2.5rem; --e-s-44: 2.75rem; --e-s-48: 3rem;
+  --e-s-60: 3.75rem; --e-s-80: 5rem; --e-s-88: 5.5rem; --e-s-120: 7.5rem; --e-s-140: 8.75rem;
+  --e-s-152: 9.5rem; --e-s-220: 13.75rem; --e-s-240: 15rem; --e-s-260: 16.25rem;
+
+  /* ---------- Elevation (only two shadows exist) ---------- */
+  --e-shadow-cta: 0 .125rem .625rem rgb(47 112 130 / .12);
+  --e-shadow-pop: 0 1.5rem 3rem rgb(12 12 12 / .12);   /* menus, dialogs only */
+
+  /* ---------- Motion ---------- */
+  --e-ease: cubic-bezier(.215, .61, .355, 1);   /* GSAP power2.out */
+  --e-ease-io: cubic-bezier(.645, .045, .355, 1);
+  --e-t-fast: .2s;     /* links, tabs, fields */
+  --e-t: .3s;          /* buttons */
+  --e-t-bg: .35s;      /* page background crossfade */
+  --e-t-slow: .5s;     /* header hide, underline grow, word reveal */
+  --e-t-reveal: .8s;   /* fade-up */
+}
+
+/* Mobile line-heights from the source's ≤479px mode */
+@media (max-width: 479px) {
+  :root {
+    --e-lh-h1: 1.05;
+    --e-lh-h2: 1;
+    --e-lh-h45: 1.2;
+  }
+}
+
+/* ---------- Dark token sets ----------
+   1) .e-on-dark       → text tokens for content sitting on dark media / charcoal.
+   2) html.e-is-dark   → the source's scroll-driven dark PAGE state: page turns
+                         charcoal and free text turns white; white slabs stay white
+                         (components.css re-asserts light tokens inside .e-slab).
+   3) [data-e-theme="dark"] → full dark theme (extension; the source has no
+                         system dark mode). Surfaces derived from the source's dark
+                         primitives; selection switches orange → sky, as the source
+                         does for tabs on dark. */
+.e-on-dark,
+html.e-is-dark,
+.e-slab--dark,
+.e-mediacard,
+.e-hero-media,
+.e-header--on-media:not(.is-scrolled),
+.e-footer {
+  --e-text: var(--e-on-dark);
+  --e-text-2: var(--e-on-dark-2);
+  --e-text-3: var(--e-on-dark-3);
+  --e-text-4: var(--e-on-dark-4);
+  --e-line: var(--e-on-dark-line);
+  --e-line-2: var(--e-on-dark-line);
+  --e-line-3: var(--e-on-dark-4);
+  --e-fill-3: rgb(255 255 255 / .05);
+  --e-active: var(--e-c-sky);
+  --e-active-hover: rgb(116 213 255 / .7);
+  --e-active-bg: rgb(116 213 255 / .05);
+  --e-active-bg-hover: rgb(116 213 255 / .1);
+}
+html.e-is-dark { --e-bg: var(--e-c-charcoal); }
+
+/* Light set re-asserted on white surfaces that sit inside a dark context:
+   slabs while the page is in its dark state, and white boxes on media. */
+.e-light,
+.e-mediacard__box,
+html.e-is-dark:not([data-e-theme="dark"]) .e-slab:not(.e-slab--dark),
+html.e-is-dark:not([data-e-theme="dark"]) .e-header.is-scrolled {
+  --e-text: var(--e-c-ink);
+  --e-text-2: rgb(12 12 12 / .7);
+  --e-text-3: rgb(12 12 12 / .6);
+  --e-text-4: rgb(12 12 12 / .4);
+  --e-line: var(--e-c-stroke);
+  --e-line-2: rgb(12 12 12 / .1);
+  --e-line-3: rgb(12 12 12 / .3);
+  --e-fill-3: rgb(12 12 12 / .03);
+  --e-active: var(--e-c-orange);
+  --e-active-hover: rgb(250 81 46 / .7);
+  --e-active-bg: rgb(250 81 46 / .05);
+  --e-active-bg-hover: rgb(250 81 46 / .1);
+}
+
+[data-e-theme="dark"] {
+  --e-bg: var(--e-c-night);
+  --e-surface: var(--e-c-charcoal);
+  --e-surface-2: #222526;
+  --e-text: var(--e-on-dark);
+  --e-text-2: var(--e-on-dark-2);
+  --e-text-3: var(--e-on-dark-3);
+  --e-text-4: var(--e-on-dark-4);
+  --e-line: var(--e-on-dark-line);
+  --e-line-2: rgb(255 255 255 / .12);
+  --e-line-3: var(--e-on-dark-4);
+  --e-fill-3: rgb(255 255 255 / .05);
+  --e-active: var(--e-c-sky);
+  --e-active-hover: rgb(116 213 255 / .7);
+  --e-active-bg: rgb(116 213 255 / .05);
+  --e-active-bg-hover: rgb(116 213 255 / .1);
+  --e-gr-stroke: var(--e-gr-stroke-white);
+  color-scheme: dark;
+}
+/* In the dark theme the page is already night; the dark-page state must not lift it to charcoal. */
+html[data-e-theme="dark"].e-is-dark { --e-bg: var(--e-c-night); }
